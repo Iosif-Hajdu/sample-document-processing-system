@@ -1,0 +1,16 @@
+{
+  "number_of_statements_processed": 1,
+  "number_of_statements_equivalent": 0,
+  "number_of_statements_non_equivalent": 0,
+  "number_of_statements_with_equivalency_error": 1,
+  "statement_details": [
+    {
+      "original_statement": "CREATE TABLE [dbo].[Documents] (\n    [Id] UNIQUEIDENTIFIER NOT NULL PRIMARY KEY,\n    [FileName] NVARCHAR(MAX) NOT NULL,\n    [OriginalFileName] NVARCHAR(MAX) NOT NULL,\n    [FileExtension] NVARCHAR(MAX) NOT NULL,\n    [FileSize] BIGINT NOT NULL,\n    [ContentType] NVARCHAR(MAX) NOT NULL,\n    [StoragePath] NVARCHAR(MAX) NOT NULL,\n    [Status] INT NOT NULL,\n    [Summary] NVARCHAR(MAX) NULL,\n    [UploadedBy] NVARCHAR(MAX) NOT NULL,\n    [IsDeleted] INT NOT NULL DEFAULT 0\n);",
+      "converted_statement": "CREATE TABLE dps_dbo.documents (\n    id UUID NOT NULL PRIMARY KEY,\n    filename TEXT NOT NULL,\n    originalfilename TEXT NOT NULL,\n    fileextension TEXT NOT NULL,\n    filesize BIGINT NOT NULL,\n    contenttype TEXT NOT NULL,\n    storagepath TEXT NOT NULL,\n    status INTEGER NOT NULL,\n    summary TEXT NULL,\n    uploadedby TEXT NOT NULL,\n    isdeleted INTEGER NOT NULL DEFAULT 0\n);",
+      "conversion_method": "DMS_FAILURE_MANUAL_CONVERSION_WITH_LOWERCASE_SCHEMA",
+      "equivalency_status": "ERROR",
+      "equivalency_tool_output": "{\n  \"equivalence_status\": \"ERROR\",\n  \"error\": \"'uniqueID'\",\n  \"timestamp\": \"2026-03-26T11:29:56.589517\"\n}",
+      "dms_failure_reason": "DMS completed all workflow steps (create_metadata_model, convert_metadata_model, extract_converted_sql) successfully but returned converted_sql_count=0 with message 'No converted SQL found in target metadata models'"
+    }
+  ]
+}
